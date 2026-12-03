@@ -11,6 +11,9 @@ ENTRY = "Tidak \u2014 air mineral Rp3 ribu dan air keran gratis sama-sama H2O, b
 
 
 def main() -> None:
+    # Validation gate (brief: one line, 1-140 chars, not blank).
+    assert "\n" not in ENTRY.strip(), "entry must be a single line"
+    assert 1 <= len(ENTRY) <= 140, "entry must be 1-140 characters"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
